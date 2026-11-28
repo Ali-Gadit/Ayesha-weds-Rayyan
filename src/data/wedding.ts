@@ -43,7 +43,7 @@ export const WEDDING_DATA = {
     hashtag: "#AyeshaWedsRayyan",
   },
   dateSummary: "Friday, December 25, 2026",
-  targetIsoDate: "2026-12-25T20:00:00",
+  targetIsoDate: "2026-12-25T21:00:00",
   bismillahArabic: "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
   welcomeEyebrow:
     "Together with our families, we joyfully invite you to celebrate the wedding of",
@@ -65,7 +65,7 @@ export const WEDDING_DATA = {
     date: "December 25, 2026",
     day: "Friday Night",
     venue: "LA BELLE MARQUEE, Karachi",
-    note: "Rukhsati • 8:00 PM Onwards",
+    note: "Rukhsati • 9:00 PM Onwards",
   },
   storyMilestones: [
     {
@@ -101,15 +101,15 @@ export const WEDDING_DATA = {
       subtitle: "Sacred vows, warm blessings & royal wedding night",
       dateLabel: "Dec 25, 2026",
       day: "Friday Night",
-      gatheringTime: "8:00 PM",
-      dinnerTime: "9:30 PM",
+      gatheringTime: "9:00 PM",
+      dinnerTime: "10:30 PM",
       venue: "LA BELLE MARQUEE",
       city: "Karachi",
       dressCode: "Ivory, Rose Crimson & Antique Gold",
       swatches: [],
       mapsUrl: "https://www.google.com/maps/search/La+Belle+Marquee+Karachi",
-      isoStart: "20261225T200000",
-      isoEnd: "20261225T233000",
+      isoStart: "20261225T210000",
+      isoEnd: "20261226T003000",
     },
   ] satisfies WeddingEvent[],
 };
