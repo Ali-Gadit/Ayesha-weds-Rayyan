@@ -54,7 +54,6 @@ export const WEDDING_DATA = {
     "With hearts full of gratitude and joy, we request the honor of your presence and prayers as our beloved daughter steps into a new chapter of love, grace, and lifelong togetherness.",
   welcomingHosts: [
     "Mr. & Mrs. Muhammad Bilal Gadit (Parents of the Bride)",
-    "Mr. & Mrs. Abdul Razzaq Sorathia (Parents of the Groom)",
     "Warmly Awaited By: Siblings, Elders & All Near & Dear Ones",
   ],
   music: {
