@@ -52,6 +52,14 @@ export default function RootLayout({
       lang="en"
       className={`${alexBrush.variable} ${cormorant.variable} ${montserrat.variable} ${scheherazade.variable}`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/couple-cutout.webp"
+          type="image/webp"
+        />
+      </head>
       <body className="antialiased selection:bg-[#E6C687]/30 selection:text-[#FFF3D6]">
         {children}
       </body>

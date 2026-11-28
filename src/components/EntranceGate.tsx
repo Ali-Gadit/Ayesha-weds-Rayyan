@@ -7,15 +7,16 @@ import { useState } from "react";
 import { WEDDING_DATA } from "@/data/wedding";
 
 interface EntranceGateProps {
+  ready: boolean;
   onOpen: () => void;
 }
 
-export default function EntranceGate({ onOpen }: EntranceGateProps) {
+export default function EntranceGate({ ready, onOpen }: EntranceGateProps) {
   const [opening, setOpening] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   const handleOpen = () => {
-    if (opening) return;
+    if (opening || !ready) return;
     setOpening(true);
     onOpen();
 
@@ -187,7 +188,7 @@ export default function EntranceGate({ onOpen }: EntranceGateProps) {
             </div>
 
             <p className="font-script gold-shimmer-text mt-8 text-5xl sm:text-6xl">
-              Tap to Open
+              {ready ? "Tap to Open" : "Preparing..."}
             </p>
             <div className="mt-3 flex items-center gap-2 text-[#8D6328]">
               <Sparkles className="h-3.5 w-3.5" />
@@ -197,7 +198,7 @@ export default function EntranceGate({ onOpen }: EntranceGateProps) {
               <Sparkles className="h-3.5 w-3.5" />
             </div>
             <p className="font-serif-editorial mt-2 text-xs italic tracking-wider text-[#5C4A42]/75">
-              A Royal Celebration Awaits
+              {ready ? "A Royal Celebration Awaits" : "Loading your invitation..."}
             </p>
           </motion.div>
         </motion.div>

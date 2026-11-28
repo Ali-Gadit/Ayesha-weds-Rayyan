@@ -20,10 +20,17 @@ const ThreeBackdrop = dynamic(() => import("@/components/ThreeBackdrop"), {
 });
 
 export default function HomePage() {
+  const [sceneReady, setSceneReady] = useState(false);
   const [opened, setOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [songSrc, setSongSrc] = useState<string | null>("/audio/kudmai.mp3");
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  // Safety fallback so slow connections never stay stuck on Preparing...
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSceneReady(true), 3000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -108,10 +115,10 @@ export default function HomePage() {
       )}
 
       {/* Interactive 3D Rear-View Couple, Falling Rose Petals & Champagne Motes */}
-      <ThreeBackdrop />
+      <ThreeBackdrop onReady={() => setSceneReady(true)} />
 
       {/* Ivory Silk Curtains, Rotating Mandala & Carved Doors Entrance */}
-      <EntranceGate onOpen={handleOpenGate} />
+      <EntranceGate ready={sceneReady} onOpen={handleOpenGate} />
 
       {/* Floating Audio Controller, Animated Golden Scrollbar & Scroll Navigation */}
       {opened && <MusicToggle playing={musicPlaying} onToggle={toggleMusic} />}

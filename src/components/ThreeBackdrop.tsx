@@ -36,8 +36,14 @@ function createCurvedPetalGeometry(): THREE.PlaneGeometry {
   return geo;
 }
 
-export default function ThreeBackdrop() {
+interface ThreeBackdropProps {
+  onReady?: () => void;
+}
+
+export default function ThreeBackdrop({ onReady }: ThreeBackdropProps) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
 
   useEffect(() => {
     const container = mountRef.current;
@@ -92,14 +98,31 @@ export default function ThreeBackdrop() {
     const coupleMesh = new THREE.Mesh(coupleGeo, coupleMat);
     coupleMesh.position.set(0, -0.35, -2.2);
 
+    let readyFired = false;
+    const markReady = () => {
+      if (readyFired) return;
+      readyFired = true;
+      // Pre-render one frame so shaders & textures are already uploaded to GPU before doors open
+      renderer.render(scene, camera);
+      onReadyRef.current?.();
+    };
+
     const texLoader = new THREE.TextureLoader();
-    const coupleTex = texLoader.load("/images/couple-cutout.png", (tex) => {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.needsUpdate = true;
-      coupleMat.map = tex;
-      coupleMat.needsUpdate = true;
-      scene.add(coupleMesh);
-    });
+    const coupleTex = texLoader.load(
+      "/images/couple-cutout.webp",
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        coupleMat.map = tex;
+        coupleMat.needsUpdate = true;
+        scene.add(coupleMesh);
+        markReady();
+      },
+      undefined,
+      () => {
+        markReady();
+      }
+    );
 
     // Subtle antique-gold halo ring gently framing behind the couple
     const haloGeo = new THREE.RingGeometry(2.6, 2.64, 96);
