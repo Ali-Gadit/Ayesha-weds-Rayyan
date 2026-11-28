@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #fdf9f3;
+  --bg-cream: #f7efe4;
+  --bg-card: rgba(255, 252, 247, 0.82);
+  --ink-espresso: #2c221e;
+  --ink-soft: #5c4a42;
+  --gold-antique: #9c7235;
+  --gold-champagne: #c89d58;
+  --blush-soft: #e7c6bc;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
+  font-family: var(--font-serif), Georgia, serif;
+  overflow-x: hidden;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic), serif;
+}
+
+.gold-shimmer-text {
+  display: inline-block;
+  padding: 0.24em 0.24em;
+  line-height: 1.45;
+  background: linear-gradient(
+    110deg,
+    #8d6328 0%,
+    #cfa45e 25%,
+    #9e7233 50%,
+    #ddb572 75%,
+    #7f5821 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.luxury-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 253, 249, 0.88) 0%,
+    rgba(250, 242, 231, 0.78) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(181, 137, 71, 0.28);
+  box-shadow:
+    0 22px 55px -16px rgba(124, 91, 48, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Hide static native scrollbar in favor of AnimatedScrollbar */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
